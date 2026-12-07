@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.1",
+    "@payloadcms/email-nodemailer": "3.94.1",
     "@payloadcms/next": "3.94.1",
     "@payloadcms/plugin-nested-docs": "3.94.1",
     "@payloadcms/plugin-seo": "3.94.1",

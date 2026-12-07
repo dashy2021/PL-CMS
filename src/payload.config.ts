@@ -1,9 +1,11 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import sharp from 'sharp'
 import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { AiAgentLeads } from './collections/AiAgentLeads'
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { MediaCentre } from './collections/MediaCentre'
@@ -39,7 +41,33 @@ export default buildConfig({
       /@?(localhost|127\.0\.0\.1)(:|\/)/.test(process.env.DATABASE_URL || '') &&
       process.env.MEDIA_STORAGE !== 'local',
   }),
-  collections: [Posts, MediaCentre, MediaCentreCategories, Categories, Tags, Media, Users],
+  collections: [
+    Posts,
+    MediaCentre,
+    MediaCentreCategories,
+    Categories,
+    Tags,
+    Media,
+    AiAgentLeads,
+    Users,
+  ],
+  // Lead notifications (AI Agent Leads). Without SMTP_HOST, Payload only logs outgoing mail
+  // to the console - handy locally, so nothing is sent by accident.
+  ...(process.env.SMTP_HOST && {
+    email: nodemailerAdapter({
+      defaultFromAddress: process.env.SMTP_FROM_ADDRESS || 'noreply@businessnext.com',
+      defaultFromName: process.env.SMTP_FROM_NAME || 'BUSINESSNEXT Website',
+      transportOptions: {
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT) || 587,
+        secure: Number(process.env.SMTP_PORT) === 465,
+        auth: {
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASS,
+        },
+      },
+    }),
+  }),
   cors: [getServerSideURL()].filter(Boolean),
   plugins,
   secret: process.env.PAYLOAD_SECRET,

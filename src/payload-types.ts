@@ -73,6 +73,7 @@ export interface Config {
     categories: Category;
     tags: Tag;
     media: Media;
+    'ai-agent-leads': AiAgentLead;
     users: User;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -93,6 +94,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'ai-agent-leads': AiAgentLeadsSelect<false> | AiAgentLeadsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -433,6 +435,27 @@ export interface MediaCentreCategory {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-agent-leads".
+ */
+export interface AiAgentLead {
+  id: number;
+  fullName: string;
+  workEmail: string;
+  organization: string;
+  consent: boolean;
+  /**
+   * The agent whose use-case video the visitor watched.
+   */
+  agent?: string | null;
+  /**
+   * Website page the form was sent from.
+   */
+  pageUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -597,6 +620,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'ai-agent-leads';
+        value: number | AiAgentLead;
       } | null)
     | ({
         relationTo: 'users';
@@ -841,6 +868,20 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-agent-leads_select".
+ */
+export interface AiAgentLeadsSelect<T extends boolean = true> {
+  fullName?: T;
+  workEmail?: T;
+  organization?: T;
+  consent?: T;
+  agent?: T;
+  pageUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
